@@ -1,1 +1,125 @@
-Hello Long
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10243a">
+<title>My Digital Business Card</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 30px 16px;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: #172b40;
+  background: linear-gradient(145deg,#e8f0f7,#f8fafc);
+}
+.card {
+  max-width: 420px; margin: auto;
+  padding: 30px 22px;
+  background: white; border-radius: 24px;
+  box-shadow: 0 12px 40px #172b4018;
+  text-align: center;
+}
+.avatar {
+  width: 105px; height: 105px;
+  border-radius: 50%; object-fit: cover;
+  background: #e6edf4;
+  border: 4px solid #e7eff7;
+}
+h1 { font-size: 25px; margin: 17px 0 7px; }
+.role { color: #547087; font-size: 15px; }
+.company {
+  color: #167b67; font-size: 13px;
+  margin: 9px 0 24px;
+}
+.links { display: grid; gap: 11px; }
+a, button {
+  display: block; width: 100%;
+  padding: 15px; border-radius: 12px;
+  border: 0; text-decoration: none;
+  font-size: 15px; font-weight: 600;
+  cursor: pointer;
+}
+.primary { background: #102f4a; color: white; }
+.secondary { background: #edf3f8; color: #18374e; }
+.save { background: #167b67; color: white; }
+footer { margin-top: 25px; color: #91a0ad; font-size: 12px; }
+</style>
+</head>
+<body>
+<main class="card">
+  <img class="avatar"
+       src="avatar.jpg"
+       alt="My profile photo">
+
+  <h1>NGUYEN VAN LONG</h1>
+  <div class="role">O&M Data Analyst</div>
+  <div class="company">CME Solar Investment | Vietnam</div>
+
+  <div class="links">
+    <a class="primary" href="tel:+84 9 3887 3881">
+      ☎ Call me
+    </a>
+
+    <a class="secondary"
+       href="https://zalo.me/84938873881">
+      💬 Zalo
+    </a>
+
+    <a class="secondary"
+       href="mailto:vanlong.nguyen@cmenergy.vn">
+      ✉ Email
+    </a>
+
+    <a class="secondary"
+       href="https://www.linkedin.com/in/nvl198/"
+       target="_blank">
+      LinkedIn
+    </a>
+
+    <a class="secondary"
+       href="https://www.facebook.com/"
+       target="_blank">
+      Facebook
+    </a>
+
+    <button class="save" onclick="saveContact()">
+      + SAVE MY CONTACT
+    </button>
+  </div>
+
+  <footer>
+    DIGITAL BUSINESS CARD<br>
+    Powered by NFC Technology
+  </footer>
+</main>
+
+<script>
+function saveContact() {
+  const vcard = [
+    "BEGIN:VCARD",
+    "VERSION:3.0",
+    "FN:YOUR FULL NAME",
+    "TITLE:Solar O&M Supervisor",
+    "TEL;TYPE=CELL:+84XXXXXXXXX",
+    "EMAIL:yourmail@example.com",
+    "END:VCARD"
+  ].join("\r\n");
+
+  const blob = new Blob([vcard], {
+    type: "text/vcard;charset=utf-8"
+  });
+
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "MyContact.vcf";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
+
